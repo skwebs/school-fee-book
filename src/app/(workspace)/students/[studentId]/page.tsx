@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, GraduationCap, Phone, UserRound, Users } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { PageHeading } from "@/components/layout/page-heading";
 import { Button } from "@/components/ui/button";
 import { sampleStudents } from "@/lib/students";
@@ -25,7 +26,7 @@ function DetailItem({ label, value }: { label: string; value: string }) {
   );
 }
 
-function DetailCard({ title, icon: Icon, children }: { title: string; icon: typeof UserRound; children: React.ReactNode }) {
+function DetailCard({ title, icon: Icon, children }: { title: string; icon: LucideIcon; children: React.ReactNode }) {
   return (
     <section className="surface-card rounded-2xl p-4 sm:p-5">
       <div className="mb-4 flex items-center gap-2">
