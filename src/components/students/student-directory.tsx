@@ -153,13 +153,16 @@ export function StudentDirectory() {
         ].join(" ").toLocaleLowerCase();
 
         const matchesQuery = !normalizedQuery || searchableText.includes(normalizedQuery);
-        const matchesSession = filters.session === "all" || student.enrollmentHistory.some((item) => item.session === filters.session);
-        const matchesClass = filters.className === "all" || student.enrollmentHistory.some((item) => item.className === filters.className);
-        const matchesSection = filters.section === "all" || student.enrollmentHistory.some((item) => item.section === filters.section);
+        const hasEnrollmentFilters = filters.session !== "all" || filters.className !== "all" || filters.section !== "all";
+        const matchesEnrollment = !hasEnrollmentFilters || student.enrollmentHistory.some((item) => (
+          (filters.session === "all" || item.session === filters.session) &&
+          (filters.className === "all" || item.className === filters.className) &&
+          (filters.section === "all" || item.section === filters.section)
+        ));
         const matchesStatus = filters.status === "all" || student.status === filters.status;
         const matchesGender = filters.gender === "all" || student.gender === filters.gender;
 
-        return matchesQuery && matchesSession && matchesClass && matchesSection && matchesStatus && matchesGender;
+        return matchesQuery && matchesEnrollment && matchesStatus && matchesGender;
       })
       .sort((left, right) => {
         const comparison = getSortValue(left, sort.key).localeCompare(getSortValue(right, sort.key), undefined, {
