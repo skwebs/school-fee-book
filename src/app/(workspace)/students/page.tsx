@@ -1,3 +1,5 @@
-import { ManagementPage } from "@/components/shared/management-page";
-import { pageConfigs } from "@/lib/sample-data";
-export default function Page() { return <ManagementPage config={pageConfigs["students"]} />; }
+import { StudentDirectory } from "@/components/students/student-directory";
+
+export default function StudentsPage() {
+  return <StudentDirectory />;
+}
