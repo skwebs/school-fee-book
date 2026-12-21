@@ -1,6 +1,6 @@
 import { Bell, CalendarDays, ChartNoAxesCombined, ClipboardList, CreditCard, FileText, GraduationCap, Layers3, LayoutDashboard, ReceiptText, Settings2, Tags, Users, Wallet } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-export type NavItem={label:string;href:string;icon:LucideIcon;description:string;group?:string};
+export type NavItem={label:string;href:string;icon:LucideIcon;description:string;group?:string;badge?:string};
 export const primaryNavigation:NavItem[]=[
 {label:"Students",href:"/students",icon:Users,description:"Student profiles",group:"Students"},
 {label:"Enrollments",href:"/enrollments",icon:ClipboardList,description:"Class and session enrollments",group:"Students"},
