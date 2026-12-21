@@ -3,11 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/next-command.mjs dev",
-    "build": "node scripts/next-command.mjs build",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev:local": "next dev --webpack",
+    "build:local": "next build --webpack"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.4",
