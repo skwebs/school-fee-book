@@ -1,3 +1,3 @@
-import {ManagementPage} from "@/components/shared/management-page";
-import {pageConfigs} from "@/lib/sample-data";
-export default function Page(){return <ManagementPage config={pageConfigs[dues]}/>;}
+import { ManagementPage } from "@/components/shared/management-page";
+import { pageConfigs } from "@/lib/sample-data";
+export default function Page() { return <ManagementPage config={pageConfigs["dues"]} />; }
